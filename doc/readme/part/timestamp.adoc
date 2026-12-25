@@ -1,6 +1,6 @@
 = Timestamp
 
-The `((Timestamp))` *((class))* is a truly simple wrapper for an *epoch timestamp*. It's mainly useful when used in combination with a link:timespan.adoc[`Timespan`] to do chained date calculations and then display the formatted result. Essentially, it saves typing a few lines of code here and there, and I think it looks a tad neater too. The original bit of code was primarily used as a convenience class to easily switch between various date and time structures.
+The `((Timestamp))` *((class))* is a truly simple wrapper for an *epoch timestamp*. It's mainly useful when used in combination with a <<Timespan,`Timespan`>> to do chained date calculations and then display the formatted result. Essentially, it saves typing a few lines of code here and there, and I think it looks a tad neater too. The original bit of code was primarily used as a convenience class to easily switch between various date and time structures.
 
 Enough chatter, here comes its breakdown.
 
@@ -14,17 +14,24 @@ include::timetrait.adoc[tag=traitProperties,leveloffset=+1]
 
 include::timewrapper.adoc[tag=interfaceMethods,leveloffset=+1]
 
-And _six_ class methods.
+And the class's own methods.
 
 .(((method, class)))class methods
-* (((Timestamp, construct)))public function __construct(?int $timestamp = null)
+* (((Timestamp, construct)))public function __construct(?int $seconds = null)
 * (((Timestamp, createFromFormat)))public static function createFromFormat(string $format, string $datetime): static|false
 * (((Timestamp, createFromString)))public static function createFromString(string $datetime = 'now'): static|false
 * (((Timestamp, now)))public static function now(): int
+
+.(((method, instance)))instance methods
+* (((Timestamp, getMilliseconds)))public function getMilliseconds(): int
+* (((Timestamp, getMicroseconds)))public function getMicroseconds(): int
 * (((Timestamp, getDateTime)))public function getDateTime(bool $immutable = false): DateTime|DateTimeImmutable
+* (((Timestamp, getFuzzyTime)))public function getFuzzyTime(): string
 * (((Timestamp, adjust)))public function adjust(int|Timespan $timespan): self
 * (((Timestamp, diff)))public function diff(int|Timestamp $timestamp): Timespan
-* (((Timestamp, modify)))public function modify(string $modify): false|Timespan
+* (((Timestamp, modify)))public function modify(string $modify): false|self
+
+The `$timestamp` property (seconds) is publicly readable. `getFuzzyTime` and the static `fuzzyClock` method come from `Inane\Stdlib\Parser\FuzzyTimeTrait`.
 
 === Create / New
 
@@ -59,7 +66,7 @@ Once you have a Timestamp it's easy to retrieve the date as various types that b
 [source,php]
 ----
 $user->setAnniversary($then->getSeconds()); // <1>
-echo "The time between $now and $then.", PHP_EOL; <2>
+echo "The time between $now and $then.", PHP_EOL; // <2>
 $tokyoTime = $now->getDateTime()->setTimezone($timeZone); // <3>
 ----
 <1> Add to entity as int to store in database

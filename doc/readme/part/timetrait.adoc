@@ -15,7 +15,7 @@ There are _three_ *properties* added by `TimeTrait`:
 * (((Timescale, milliseconds)))public private(set) int $milliseconds
 * (((Timescale, microseconds)))public private(set) int $microseconds
 
-Only `$microseconds` actually stores a value while the `$milliseconds` and `$seconds` calculate their value from it.
+None of these stores a value of its own: `$seconds` reads the `$timestamp` property of the class using the trait, while `$milliseconds` and `$microseconds` are calculated from `$seconds`, so their extra digits are always zeros.
 
 // end::traitProperties[]
 
@@ -31,11 +31,11 @@ Returns a timestamp the has 10 digits.
 Returns a timestamp the has 13 digits.
 
 .example
-    1746045170733
+    1746045170000
 
 === $microseconds (int)
 
 Returns a timestamp the has 16 digits.
 
 .example
-    1746045170733444
+    1746045170000000

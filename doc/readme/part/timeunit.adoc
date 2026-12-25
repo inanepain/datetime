@@ -1,0 +1,15 @@
+= TimeUnit
+
+The `((TimeUnit))` *((enum))* names the units of time: `SECOND`, `MINUTE`, `HOUR`, `DAY`, `WEEK`, `MONTH` and `YEAR`.
+
+== Methods
+
+.(((method, instance)))instance methods
+* (((TimeUnit, toSeconds)))public function *toSeconds*(): float
+
+A month counts as 30 days and a year as 365 days.
+
+[source,php]
+----
+echo \Inane\Datetime\TimeUnit::HOUR->toSeconds(); // 3600
+----

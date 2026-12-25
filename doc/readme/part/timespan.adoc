@@ -6,7 +6,7 @@
 
 The `((Timespan))` *((class))* represents a _timespan_ or _((duration))_(fn-duration) which is essentially a number of seconds. As with most things, seconds can be expressed in various formats to suite the situation, for instance `5400` and `2years 3d 7secs`, `Timespan` makes this easy for you.
 
-Quickly get a _moment_{fn-moment} in the _future_ or _past_ by *adding* or *subtracting* a `Timespan` from a link:timestamp.adoc[`Timestamp`]. Working together these two classes have you covered in the _past_, _present_, _future_ or anytime in _between_.
+Quickly get a _moment_{fn-moment} in the _future_ or _past_ by *adding* or *subtracting* a `Timespan` from a <<Timestamp,`Timestamp`>>. Working together these two classes have you covered in the _past_, _present_, _future_ or anytime in _between_.
 
 NOTE: The Timespan as is a ((period)) of time or ((duration)) and a Timestamp{fn-timestamp} is a moment or point in time.
 
@@ -14,7 +14,26 @@ NOTE: The Timespan as is a ((period)) of time or ((duration)) and a Timestamp{fn
 
 The methods `format` and `getDuration` are similar but there are bigger differences between the two than that `format` allows for a far great level of customising the output string.
 The main difference is a big one with far-reaching consequences if not understood correctly. The `format` method is a pure display method that will only substitute existing values into the template string. Hence, all it takes as a parameter is the template string.
-The `duration` method calculates the duration using the supplied unit of measurement. The only formatting options it has is weather to show the unit of time: character, abbreviated, word.
+The `getDuration` and `duration` methods calculate the duration using the supplied unit of measurement. The only formatting options are how to show the unit of time: character, abbreviated, word.
+
+.(((method, class)))class methods
+* (((Timespan, construct)))public function __construct(int $timespan = 0, int $symbolFormat = self::SYMBOL_ABBREVIATED)
+* (((Timespan, fromDuration)))public static function fromDuration(string $duration): static
+* (((Timespan, dur2ts)))public static function dur2ts(string $duration): int
+* (((Timespan, ts2dur)))public static function ts2dur(int $timespan, int $symbolFormat = self::SYMBOL_ABBREVIATED, array $units = [], bool $spaced = false): string
+
+.(((method, instance)))instance methods
+* (((Timespan, getSeconds)))public function getSeconds(): int
+* (((Timespan, getDuration)))public function getDuration(?int $symbolFormat = null, array $units = [], bool $spaced = false): string
+* (((Timespan, duration)))public function duration(string $units = 'ymdhis'): string
+* (((Timespan, format)))public function format(string $format = '%r%yyrs %mmonth %ddays %hhrs %imin %ssecs', string $units = 'ymdhis'): string
+* (((Timespan, getDateInterval)))public function getDateInterval(): DateInterval
+* (((Timespan, adjust)))public function adjust(int|string|Timespan $tsOrDur): self
+* (((Timespan, adjustSubtract)))public function adjustSubtract(int|string|Timespan $tsOrDur): self
+* (((Timespan, apply2Timestamp)))public function apply2Timestamp(null|int|Timestamp $timestamp = null): Timestamp
+* (((Timespan, absoluteCopy)))public function absoluteCopy(): self
+
+The symbol formats are the constants `SYMBOL_CHAR`, `SYMBOL_ABBREVIATED` and `SYMBOL_WORD`. When parsing a duration `m` means months and `i` (or `min`) means minutes. `adjust` and `adjustSubtract` change the object itself.
 
 <<<
 
@@ -32,7 +51,6 @@ A length of time, like *5 minutes* which is the same as a *timespan 300*.
 | Name          | Type          | Example
 | timespan      | int (seconds) | `5400`
 | duration      | string        | `2years 3d 7secs`
-| DateInterval  | class         | `new DateInterval('PT300S')``
 |===
 
 === Moments in Time
@@ -57,39 +75,39 @@ NOTE: A *unix timestamp* or *epoc time* while being a moment in time as also a *
 .example
 [source,php]
 ----
+use Inane\Datetime\Timespan;
+use Inane\Datetime\Timestamp;
+
 // Create with current seconds since epoch
-$epoch = new \Inane\Datetime\Timespan(time());
-echo("Time since epoch: $epoch\n"); // 52y 32w 1d 6h 13i 1s (not what you got! lol.)
+$epoch = new Timespan(time());
+echo "Time since epoch: $epoch", PHP_EOL; // e.g. 56yrs 11months ...
 
 // Create from duration
-$ts1 = \Inane\Datetime\Timespan::fromDuration('3 yrs 2w 2days 4 min');
+$ts1 = Timespan::fromDuration('3 yrs 2w 2days 4 min');
 
 // Automatic string conversion
-echo("$ts1");                    // 3y 2w 2d 4i
+echo $ts1, PHP_EOL;                // 3yrs 2weeks 2days 4mins
+echo $ts1->getSeconds(), PHP_EOL;  // 96053496
 
-echo($ts1->getSeconds());       // 96053496 (seconds)
-// Timestamp uses now as it's point of reference
-echo($ts1->getTimestamp());      // 1756477381 (added timespan to now)
-echo($ts1->getTimestamp(false)); // 1564370389 (subtracted timespan from now)
+// Apply to a Timestamp (defaults to now)
+echo $ts1->apply2Timestamp(), PHP_EOL;                  // now plus the timespan
+echo $ts1->apply2Timestamp(0), PHP_EOL;                 // 1973-01-16 ... (epoch plus the timespan)
+echo (new Timestamp())->adjust(-$ts1->getSeconds()), PHP_EOL; // now minus the timespan
 
-// default format: Y-m-d H:i:s
-echo($ts1->format());                   // 2025-08-29 16:23:01
-echo($ts1->format('', false) . "\n");   // 2019-07-29 05:19:49
+// Formatted output
+echo $ts1->format(), PHP_EOL;      // 3yrs 0month 16days 0hrs 4min 0secs
 
 // Another Timespan
-$ts2 = new \Inane\Datetime\Timespan(8600);
-echo("Symbol Format:");
-echo("Default:\t" . $ts2->getDuration());                                                   // 2hrs 23mins 20secs
-echo("Char:\t\t" . $ts2->getDuration(\Inane\Datetime\Timespan::SYMBOL_CHAR));               // 2h 23i 20s (not the `i` for min char.)
-echo("Abbreviated:\t" . $ts2->getDuration(\Inane\Datetime\Timespan::SYMBOL_ABBREVIATED));   // 2hrs 23mins 20secs
-echo("Word:\t\t" . $ts2->getDuration(\Inane\Datetime\Timespan::SYMBOL_WORD) . "\n");        // 2hours 23minutes 20seconds
+$ts2 = new Timespan(8600);
+echo "Default: " . $ts2->getDuration(), PHP_EOL;                                // 2hrs 23mins 20secs
+echo "Char: " . $ts2->getDuration(Timespan::SYMBOL_CHAR), PHP_EOL;               // 2h 23m 20s
+echo "Abbreviated: " . $ts2->getDuration(Timespan::SYMBOL_ABBREVIATED), PHP_EOL; // 2hrs 23mins 20secs
+echo "Word: " . $ts2->getDuration(Timespan::SYMBOL_WORD), PHP_EOL;               // 2hours 23minutes 20seconds
 
 // Static conversion functions
-$s1 = \Inane\Datetime\Timespan::dur2ts('1hr 30min');    // 10800
-echo("1hr 30min == $s1");
+$s1 = Timespan::dur2ts('1hr 30min'); // 5400
+echo "1hr 30min == $s1", PHP_EOL;
 
-$d1 = \Inane\Datetime\Timespan::ts2dur(10800);          // 1hr 30min
-echo("10800 == $d1");
-// OR
-echo "$s1 == $d1";                                      // 10800 == 1hr 30min
+$d1 = Timespan::ts2dur(5400);        // 1hr 30mins
+echo "5400 == $d1", PHP_EOL;
 ----

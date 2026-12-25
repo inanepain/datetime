@@ -42,10 +42,11 @@ This is meant as more of an introduction to the various classes, interfaces, enu
 * <<TimeWrapper>>
 
 .Traits
-* <<Timescale>>
+* <<TimeTrait>>
 
 .Enums
-* <<TimeTrait>>
+* <<Timescale>>
+* <<TimeUnit>>
 
 .Classes
 * <<Timespan>>
@@ -63,6 +64,10 @@ include::./part/timetrait.adoc[leveloffset=+2]
 <<<
 
 include::./part/timescale.adoc[leveloffset=+2]
+
+<<<
+
+include::./part/timeunit.adoc[leveloffset=+2]
 
 <<<
 

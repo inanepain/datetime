@@ -12,8 +12,8 @@ There are _three_ *interface* methods shared by `((Datetime))`` classes:
 
 .(((method, interface)))interface methods
 * (((TimeWrapper, getSeconds)))public function getSeconds(): int
-* (((TimeWrapper, format)))public function format(string $format = 'Y-m-d H:i:s'): string
-* (((TimeWrapper, absoluteCopy)))public function absoluteCopy(): Timestamp
+* (((TimeWrapper, format)))public function format(string $format = ''): string
+* (((TimeWrapper, absoluteCopy)))public function absoluteCopy(): TimeWrapper
 
 // end::interfaceMethods[]
 
@@ -33,10 +33,8 @@ public function getSeconds(): int;
 
 Used to get the object as a string using a custom format pattern. The actual implementations may use different format options best suited to the type of data they contain. Where possible patterns mimic existing php patterns.
 
-* `Timestamp`: `\DateTimeInterface::format()`
-* `Timespan`: `\DateTimeInterface::format()`
-
-The method uses the same formatting pattern as `date` and `DateTime`, as well as numerous other php functions, to return a string representation of the object.
+* `Timestamp`: the same patterns as `\DateTimeInterface::format()`; an empty string means `Y-m-d H:i:s`
+* `Timespan`: `%` prefixed placeholders: `%r` (sign), `%y`, `%m`, `%w`, `%d`, `%h`, `%i` and `%s`
 
 .method: format
 [source,php]
@@ -53,7 +51,7 @@ Get a copy of the object with an absolute value.
 .method: absoluteCopy
 [source,php]
 ----
-public function absoluteCopy(): ((TimeWrapper));
+public function absoluteCopy(): TimeWrapper;
 ----
 
 [page-layout=landscape]
@@ -61,7 +59,7 @@ public function absoluteCopy(): ((TimeWrapper));
 
 == Format
 
-.(((format string)))A subset of format options commonly used by `((Datetime))` classes.
+.(((format string)))A subset of format options commonly used by `((Timestamp))`.
 [cols="15%m,50%,35%l",options=header]
 |===
 | Format character    | Description                                           | Example returned values
