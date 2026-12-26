@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author   Philip Michael Raab<philip@cathedral.co.za>
  * @package  inanepain\datetime
@@ -40,7 +40,7 @@ use const null;
  * Represents a timescale with integer values.
  * This enum implements the `CoreEnumInterface`, providing additional functionality for working with enumerated types.
  *
- * @version 0.2.0
+ * @version $Version$
  */
 enum Timescale: int implements CoreEnumInterface {
     /**

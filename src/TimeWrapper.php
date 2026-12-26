@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author Philip Michael Raab<philip@cathedral.co.za>
  * @package inanepain\datetime
@@ -28,7 +28,7 @@ namespace Inane\Datetime;
  *
  * Used by time unit type classes ensuring they can be formatted and offer the raw value in seconds.
  *
- * @version 0.2.0
+ * @version $Version$
  */
 interface TimeWrapper {
     /**

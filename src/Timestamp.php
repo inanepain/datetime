@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author Philip Michael Raab<philip@cathedral.co.za>
  * @package inanepain\datetime
@@ -43,7 +43,7 @@ use function time;
  *
  * @property int $timestamp - unix timestamp
  *
- * @version 0.4.0
+ * @version $Version$
  */
 class Timestamp implements TimeWrapper, Stringable {
     use TimeTrait;

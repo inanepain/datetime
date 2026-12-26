@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author Philip Michael Raab<philip@cathedral.co.za>
  * @package inanepain\datetime
@@ -54,7 +54,7 @@ use const null;
  *
  * A duration of time stored as a number of seconds and can be formatted for display as desired.
  *
- * @version 0.5.0
+ * @version $Version$
  */
 class Timespan implements TimeWrapper, Stringable {
     /**
